@@ -14,7 +14,7 @@ function BookingContent() {
   const searchParams = useSearchParams();
   const barberId = searchParams.get("barberId");
 
-  const [step, setStep] = useState(barberId ? 2 : 1);
+  const [step, setStep] = useState(1);
   const [bookingData, setBookingData] = useState({
     service: null as any,
     barber: barberId ? Number.parseInt(barberId) : null,

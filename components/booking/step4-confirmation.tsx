@@ -24,6 +24,21 @@ export default function BookingStep4Confirmation({
   onConfirm,
 }: BookingStep4ConfirmationProps) {
   const barberInfo = barbers[bookingData.barber as keyof typeof barbers];
+  
+  if (!bookingData.service) {
+    return (
+        <div className="text-center p-8">
+            <p className="text-red-500 font-bold mb-4">Missing booking information.</p>
+             <button
+              onClick={onBack}
+              className="px-6 py-3 border border-border rounded-lg font-semibold hover:bg-muted transition-colors"
+            >
+              Go Back to Start
+            </button>
+        </div>
+    )
+  }
+
   const dateObj = new Date(bookingData.date);
   const formattedDate = dateObj.toLocaleDateString("en-US", {
     weekday: "long",
